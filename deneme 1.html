@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Word Rush</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    background: #111;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+#game {
+
+    width: 850px;
+
+    max-width: 95%;
+
+    text-align: center;
+
+}
+
+
+/* =========================
+   GENEL
+========================= */
+
+h1 {
+
+    font-size: 52px;
+
+    margin: 0 0 35px;
+
+    letter-spacing: 5px;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+/* =========================
+   ANA MENÜ
+========================= */
+
+#menu {
+
+    display: block;
+
+}
+
+#menu h1 {
+
+    margin-bottom: 45px;
+
+}
+
+.nameLabel {
+
+    font-size: 22px;
+
+    margin-bottom: 10px;
+
+}
+
+#nameInput {
+
+    width: 400px;
+
+    max-width: 90%;
+
+    padding: 15px;
+
+    font-size: 24px;
+
+    text-align: center;
+
+    background: #222;
+
+    color: white;
+
+    border: 2px solid #555;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    margin-bottom: 35px;
+
+}
+
+#nameInput:focus {
+
+    border-color: #aaa;
+
+}
+
+.levelTitle {
+
+    font-size: 22px;
+
+    margin-bottom: 15px;
+
+}
+
+.levelButtons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 35px;
+
+}
+
+.levelButton {
+
+    width: 100px;
+
+    height: 70px;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    background: #222;
+
+    color: white;
+
+    border: 2px solid #555;
+
+    border-radius: 10px;
+
+}
+
+.levelButton:hover {
+
+    background: #333;
+
+}
+
+.levelButton.selected {
+
+    background: white;
+
+    color: black;
+
+    border-color: white;
+
+}
+
+#playButton {
+
+    padding: 18px 60px;
+
+    font-size: 26px;
+
+    font-weight: bold;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: black;
+
+}
+
+#playButton:hover {
+
+    background: #ddd;
+
+}
+
+.menuButton {
+
+    padding: 14px 35px;
+
+    font-size: 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #333;
+
+    color: white;
+
+    margin-top: 15px;
+
+}
+
+.menuButton:hover {
+
+    background: #444;
+
+}
+
+#errorMessage {
+
+    height: 25px;
+
+    margin-top: 15px;
+
+    color: #ff6666;
+
+}
+
+
+/* =========================
+   OYUN
+========================= */
+
+#playing {
+
+    display: none;
+
+}
+
+#stats {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    font-size: 18px;
+
+    margin-bottom: 10px;
+
+}
+
+#barContainer {
+
+    width: 100%;
+
+    height: 25px;
+
+    background: #333;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    margin-bottom: 70px;
+
+}
+
+#bar {
+
+    height: 100%;
+
+    width: 100%;
+
+    background: #4caf50;
+
+    transform-origin: left;
+
+}
+
+#word {
+
+    font-size: 64px;
+
+    font-weight: bold;
+
+    margin-bottom: 35px;
+
+    min-height: 75px;
+
+}
+
+#input {
+
+    width: 500px;
+
+    max-width: 90%;
+
+    padding: 18px;
+
+    font-size: 28px;
+
+    text-align: center;
+
+    background: #222;
+
+    color: white;
+
+    border: 2px solid #555;
+
+    border-radius: 10px;
+
+    outline: none;
+
+}
+
+#input:focus {
+
+    border-color: #aaa;
+
+}
+
+#message {
+
+    margin-top: 25px;
+
+    font-size: 20px;
+
+    height: 30px;
+
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+#gameOver {
+
+    display: none;
+
+}
+
+#finalScore {
+
+    font-size: 28px;
+
+    margin: 25px;
+
+}
+
+#saveStatus {
+
+    min-height: 30px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =========================
+   LEADERBOARD
+========================= */
+
+#leaderboard {
+
+    display: none;
+
+}
+
+#leaderboard h1 {
+
+    margin-bottom: 30px;
+
+}
+
+.filterButtons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+}
+
+.filterButton {
+
+    padding: 10px 25px;
+
+    font-size: 18px;
+
+    border: 2px solid #555;
+
+    border-radius: 8px;
+
+    background: #222;
+
+    color: white;
+
+}
+
+.filterButton.selected {
+
+    background: white;
+
+    color: black;
+
+}
+
+#leaderboardTable {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 18px;
+
+}
+
+#leaderboardTable th {
+
+    background: #222;
+
+    padding: 14px;
+
+    border-bottom: 2px solid #555;
+
+}
+
+#leaderboardTable td {
+
+    padding: 13px;
+
+    border-bottom: 1px solid #333;
+
+}
+
+#leaderboardTable tr:hover {
+
+    background: #1c1c1c;
+
+}
+
+#loadingLeaderboard {
+
+    margin: 25px;
+
+    font-size: 20px;
+
+}
+
+#leaderboardError {
+
+    color: #ff6666;
+
+    margin: 20px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div id="game">
+
+
+<!-- =====================================================
+     ANA MENÜ
+===================================================== -->
+
+<div id="menu">
+
+    <h1>WORD RUSH</h1>
+
+
+    <div class="nameLabel">
+        İsmin:
+    </div>
+
+
+    <input
+        id="nameInput"
+        type="text"
+        maxlength="20"
+        placeholder="İsmini yaz..."
+        autocomplete="off"
+    >
+
+
+    <div class="levelTitle">
+        Seviye:
+    </div>
+
+
+    <div class="levelButtons">
+
+        <button
+            class="levelButton selected"
+            data-level="A"
+            onclick="selectLevel('A')"
+        >
+            A
+        </button>
+
+
+        <button
+            class="levelButton"
+            data-level="B"
+            onclick="selectLevel('B')"
+        >
+            B
+        </button>
+
+
+        <button
+            class="levelButton"
+            data-level="C"
+            onclick="selectLevel('C')"
+        >
+            C
+        </button>
+
+    </div>
+
+
+    <button
+        id="playButton"
+        onclick="startGame()"
+    >
+        OYNA
+    </button>
+
+
+    <br>
+
+
+    <button
+        class="menuButton"
+        onclick="showLeaderboard()"
+    >
+        LEADERBOARD
+    </button>
+
+
+    <div id="errorMessage"></div>
+
+</div>
+
+
+<!-- =====================================================
+     OYUN
+===================================================== -->
+
+<div id="playing">
+
+    <h1>WORD RUSH</h1>
+
+
+    <div id="stats">
+
+        <span>
+            Oyuncu:
+            <b id="playerName">-</b>
+        </span>
+
+
+        <span>
+            Skor:
+            <b id="score">0</b>
+        </span>
+
+
+        <span>
+            Kelime:
+            <b id="wordCount">0</b>
+        </span>
+
+
+        <span>
+            Bölüm:
+            <b id="level">A</b>
+        </span>
+
+    </div>
+
+
+    <div id="barContainer">
+
+        <div id="bar"></div>
+
+    </div>
+
+
+    <div id="word">
+        loading...
+    </div>
+
+
+    <input
+        id="input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+    >
+
+
+    <div id="message"></div>
+
+</div>
+
+
+<!-- =====================================================
+     GAME OVER
+===================================================== -->
+
+<div id="gameOver">
+
+    <h1>OYUN BİTTİ</h1>
+
+
+    <div id="finalScore"></div>
+
+
+    <div id="saveStatus">
+        Skor gönderiliyor...
+    </div>
+
+
+    <button
+        class="menuButton"
+        onclick="showLeaderboard()"
+    >
+        LEADERBOARD
+    </button>
+
+
+    <br>
+
+
+    <button
+        class="menuButton"
+        onclick="backToMenu()"
+    >
+        ANA MENÜ
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     LEADERBOARD
+===================================================== -->
+
+<div id="leaderboard">
+
+    <h1>LEADERBOARD</h1>
+
+
+    <div class="filterButtons">
+
+        <button
+            class="filterButton selected"
+            data-filter="ALL"
+            onclick="loadLeaderboard('ALL')"
+        >
+            ALL
+        </button>
+
+
+        <button
+            class="filterButton"
+            data-filter="A"
+            onclick="loadLeaderboard('A')"
+        >
+            A
+        </button>
+
+
+        <button
+            class="filterButton"
+            data-filter="B"
+            onclick="loadLeaderboard('B')"
+        >
+            B
+        </button>
+
+
+        <button
+            class="filterButton"
+            data-filter="C"
+            onclick="loadLeaderboard('C')"
+        >
+            C
+        </button>
+
+    </div>
+
+
+    <div id="loadingLeaderboard">
+        Skorlar yükleniyor...
+    </div>
+
+
+    <div id="leaderboardError"></div>
+
+
+    <table id="leaderboardTable">
+
+        <thead>
+
+            <tr>
+
+                <th>#</th>
+
+                <th>İsim</th>
+
+                <th>Bölüm</th>
+
+                <th>Skor</th>
+
+                <th>Kelime</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody id="leaderboardBody">
+
+        </tbody>
+
+    </table>
+
+
+    <button
+        class="menuButton"
+        onclick="backToMenu()"
+    >
+        GERİ
+    </button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================================================
+   SUPABASE
+========================================================= */
+
+
+/*
+   Senin Supabase projen
+*/
+
+const SUPABASE_URL =
+    "https://fsgqmrlbvbnhzvtvnjex.supabase.co";
+
+
+const SUPABASE_KEY =
+    "sb_publishable_enT0wOQVC-iC3GOdscTuEA_a94EsJ-l";
+
+
+const SCORES_URL =
+    SUPABASE_URL + "/rest/v1/scores";
+
+
+/* =========================================================
+   KELİME ARŞİVİ
+========================================================= */
+
+
+const A1 = [
+
+    "apple",
+    "house",
+    "water",
+    "school",
+    "friend",
+    "window",
+    "table",
+    "chair",
+    "garden",
+    "river",
+    "family",
+    "country",
+    "world",
+    "music",
+    "movie",
+    "book",
+    "phone",
+    "screen",
+    "light",
+    "dark",
+    "night",
+    "morning",
+    "summer",
+    "winter",
+    "spring",
+    "autumn",
+    "cloud",
+    "rain",
+    "snow",
+    "wind",
+    "fire",
+    "stone",
+    "wood",
+    "gold",
+    "king",
+    "queen",
+    "city",
+    "road",
+    "tower",
+    "horse",
+    "rabbit",
+    "fox",
+    "lion",
+    "fish",
+    "bird",
+    "dog",
+    "cat",
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "black",
+    "white",
+    "small",
+    "large",
+    "short",
+    "long",
+    "young",
+    "old",
+    "fast",
+    "slow",
+    "strong",
+    "weak",
+    "happy",
+    "sad",
+    "angry",
+    "calm",
+    "brave",
+    "smart",
+    "kind",
+    "good",
+    "bad",
+    "easy",
+    "hard",
+    "run",
+    "walk",
+    "jump",
+    "fight",
+    "sleep",
+    "eat",
+    "drink",
+    "read",
+    "write",
+    "speak",
+    "listen",
+    "watch",
+    "play",
+    "work",
+    "study",
+    "think",
+    "know",
+    "learn",
+    "help",
+    "time",
+    "day",
+    "week",
+    "month",
+    "year"
+
+];
+
+
+const A2 = [
+
+    "computer",
+    "keyboard",
+    "mountain",
+    "forest",
+    "animal",
+    "person",
+    "friendship",
+    "village",
+    "bridge",
+    "castle",
+    "soldier",
+    "dragon",
+    "wolf",
+    "bear",
+    "eagle",
+    "tiger",
+    "snake",
+    "insect",
+    "spider",
+    "butterfly",
+    "orange",
+    "purple",
+    "brown",
+    "gray",
+    "beautiful",
+    "funny",
+    "afraid",
+    "strange",
+    "normal",
+    "remember",
+    "break",
+    "open",
+    "close",
+    "start",
+    "stop",
+    "move",
+    "stay",
+    "find",
+    "lose",
+    "take",
+    "give",
+    "make",
+    "use",
+    "need",
+    "want",
+    "like",
+    "love",
+    "future",
+    "past",
+    "today",
+    "tomorrow",
+    "yesterday",
+    "early",
+    "late",
+    "always",
+    "never",
+    "sometimes",
+    "again",
+    "bread",
+    "cheese",
+    "meat",
+    "banana",
+    "potato",
+    "tomato",
+    "coffee",
+    "milk",
+    "sugar",
+    "salt",
+    "food",
+    "dinner",
+    "lunch",
+    "breakfast",
+    "kitchen",
+    "restaurant",
+    "door",
+    "wall",
+    "floor",
+    "roof",
+    "room",
+    "bed",
+    "bathroom",
+    "key",
+    "lock",
+    "box",
+    "bag",
+    "bottle",
+    "paper",
+    "pencil",
+    "picture",
+    "clock",
+    "teacher",
+    "student",
+    "lesson",
+    "class",
+    "exam",
+    "question",
+    "answer",
+    "language",
+    "word",
+    "letter",
+    "number"
+
+];
+
+
+const B1 = [
+
+    "adventure",
+    "journey",
+    "travel",
+    "island",
+    "ocean",
+    "desert",
+    "jungle",
+    "cave",
+    "field",
+    "farm",
+    "flower",
+    "grass",
+    "train",
+    "car",
+    "ship",
+    "plane",
+    "money",
+    "market",
+    "shop",
+    "store",
+    "price",
+    "cheap",
+    "expensive",
+    "buy",
+    "sell",
+    "pay",
+    "job",
+    "office",
+    "company",
+    "business",
+    "boss",
+    "worker",
+    "customer",
+    "service",
+    "product",
+    "machine",
+    "internet",
+    "website",
+    "server",
+    "program",
+    "code",
+    "file",
+    "folder",
+    "data",
+    "system",
+    "network",
+    "player",
+    "level",
+    "score",
+    "button",
+    "camera",
+    "space",
+    "planet",
+    "star",
+    "moon",
+    "sun",
+    "earth",
+    "universe",
+    "rocket",
+    "alien",
+    "energy",
+    "power",
+    "robot",
+    "technology",
+    "experiment",
+    "engine",
+    "electric",
+    "story",
+    "idea",
+    "dream",
+    "memory",
+    "secret",
+    "truth",
+    "lie",
+    "reason",
+    "choice",
+    "chance",
+    "problem",
+    "solution",
+    "hope",
+    "fear",
+    "freedom",
+    "peace",
+    "war"
+
+];
+
+
+const B2 = [
+
+    "achievement",
+    "agreement",
+    "appearance",
+    "application",
+    "argument",
+    "attention",
+    "behavior",
+    "challenge",
+    "communication",
+    "competition",
+    "confidence",
+    "connection",
+    "conversation",
+    "decision",
+    "development",
+    "difference",
+    "education",
+    "environment",
+    "experience",
+    "government",
+    "imagination",
+    "importance",
+    "independent",
+    "information",
+    "knowledge",
+    "management",
+    "opportunity",
+    "organization",
+    "performance",
+    "permission",
+    "population",
+    "possible",
+    "preparation",
+    "relationship",
+    "responsibility",
+    "successful",
+    "traditional",
+    "understanding",
+    "advantage",
+    "alternative",
+    "available",
+    "comfortable",
+    "creative",
+    "effective",
+    "familiar",
+    "general",
+    "individual",
+    "necessary",
+    "particular",
+    "probably",
+    "recently",
+    "serious",
+    "similar",
+    "specific",
+    "various",
+    "actually",
+    "especially",
+    "finally",
+    "generally",
+    "however",
+    "instead",
+    "perhaps",
+    "although",
+    "therefore",
+    "consider",
+    "continue",
+    "discover",
+    "improve",
+    "increase",
+    "reduce",
+    "require",
+    "suggest",
+    "support",
+    "achieve",
+    "avoid",
+    "compare",
+    "describe",
+    "explain",
+    "include",
+    "involve"
+
+];
+
+
+const C1 = [
+
+    "abandon",
+    "absorb",
+    "accomplish",
+    "accurate",
+    "adapt",
+    "adequate",
+    "ambiguous",
+    "anticipate",
+    "apparent",
+    "assess",
+    "assumption",
+    "coherent",
+    "compelling",
+    "comprehensive",
+    "considerable",
+    "controversial",
+    "conventional",
+    "deliberate",
+    "derive",
+    "distinguish",
+    "elaborate",
+    "emphasize",
+    "encounter",
+    "enhance",
+    "equivalent",
+    "essential",
+    "evaluate",
+    "evident",
+    "facilitate",
+    "fundamental",
+    "implement",
+    "imply",
+    "inevitable",
+    "interpret",
+    "justify",
+    "logical",
+    "maintain",
+    "modify",
+    "nevertheless",
+    "obtain",
+    "perspective",
+    "precise",
+    "predominantly",
+    "profound",
+    "rational",
+    "relevant",
+    "reluctant",
+    "substantial",
+    "subsequent",
+    "sufficient",
+    "undermine",
+    "unique",
+    "valid",
+    "whereas",
+    "widespread",
+    "withdraw",
+    "acquisition",
+    "circumstance",
+    "consequence",
+    "constraint",
+    "contradict",
+    "distinction",
+    "diverse",
+    "exhibit",
+    "inherent",
+    "insight",
+    "integrity",
+    "notion",
+    "objective",
+    "precede",
+    "proportion",
+    "refine",
+    "reinforce",
+    "reveal",
+    "skeptical",
+    "substitute",
+    "transformation",
+    "underlying",
+    "validity"
+
+];
+
+
+/* =========================================================
+   OYUN DEĞİŞKENLERİ
+========================================================= */
+
+let selectedLevel = "A";
+
+let queue = [];
+
+let currentWord = "";
+
+let playerName = "";
+
+let score = 0;
+
+let wordCount = 0;
+
+let timeLimit = 5000;
+
+let startTime = 0;
+
+let gameRunning = false;
+
+let animationFrame;
+
+
+/* =========================================================
+   ELEMENTLER
+========================================================= */
+
+const menu =
+    document.getElementById("menu");
+
+const playing =
+    document.getElementById("playing");
+
+const gameOver =
+    document.getElementById("gameOver");
+
+const leaderboard =
+    document.getElementById("leaderboard");
+
+const nameInput =
+    document.getElementById("nameInput");
+
+const input =
+    document.getElementById("input");
+
+const wordElement =
+    document.getElementById("word");
+
+const bar =
+    document.getElementById("bar");
+
+const scoreElement =
+    document.getElementById("score");
+
+const wordCountElement =
+    document.getElementById("wordCount");
+
+const levelElement =
+    document.getElementById("level");
+
+const playerNameElement =
+    document.getElementById("playerName");
+
+const finalScore =
+    document.getElementById("finalScore");
+
+const errorMessage =
+    document.getElementById("errorMessage");
+
+const saveStatus =
+    document.getElementById("saveStatus");
+
+const leaderboardBody =
+    document.getElementById("leaderboardBody");
+
+const leaderboardLoading =
+    document.getElementById("loadingLeaderboard");
+
+const leaderboardError =
+    document.getElementById("leaderboardError");
+
+
+/* =========================================================
+   A / B / C SEÇ
+========================================================= */
+
+function selectLevel(level) {
+
+    selectedLevel = level;
+
+
+    document
+        .querySelectorAll(".levelButton")
+        .forEach(button => {
+
+            button.classList.remove(
+                "selected"
+            );
+
+        });
+
+
+    document
+        .querySelector(
+            `.levelButton[data-level="${level}"]`
+        )
+        .classList.add("selected");
+
+}
+
+
+/* =========================================================
+   KELİME HAVUZU
+========================================================= */
+
+function getWordsForLevel() {
+
+    if (selectedLevel === "A") {
+
+        return [
+            ...A1,
+            ...A2
+        ];
+
+    }
+
+
+    if (selectedLevel === "B") {
+
+        return [
+            ...B1,
+            ...B2
+        ];
+
+    }
+
+
+    return [
+        ...C1
+    ];
+
+}
+
+
+/* =========================================================
+   SHUFFLE
+========================================================= */
+
+function shuffle(array) {
+
+    let result = [...array];
+
+
+    for (
+        let i = result.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() * (i + 1)
+            );
+
+
+        [
+            result[i],
+            result[j]
+        ] =
+        [
+            result[j],
+            result[i]
+        ];
+
+    }
+
+
+    return result;
+
+}
+
+
+/* =========================================================
+   YENİ KELİME
+========================================================= */
+
+function nextWord() {
+
+    if (queue.length === 0) {
+
+        queue =
+            shuffle(
+                getWordsForLevel()
+            );
+
+    }
+
+
+    currentWord =
+        queue.pop();
+
+
+    wordElement.textContent =
+        currentWord;
+
+
+    input.value = "";
+
+
+    startTime =
+        performance.now();
+
+}
+
+
+/* =========================================================
+   STATİSTİK
+========================================================= */
+
+function updateStats() {
+
+    scoreElement.textContent =
+        score;
+
+    wordCountElement.textContent =
+        wordCount;
+
+    levelElement.textContent =
+        selectedLevel;
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function updateTimer(timestamp) {
+
+    if (!gameRunning)
+        return;
+
+
+    const elapsed =
+        timestamp - startTime;
+
+
+    const percentage =
+        Math.max(
+            0,
+            1 - elapsed / timeLimit
+        );
+
+
+    bar.style.transform =
+        `scaleX(${percentage})`;
+
+
+    if (elapsed >= timeLimit) {
+
+        endGame();
+
+        return;
+
+    }
+
+
+    animationFrame =
+        requestAnimationFrame(
+            updateTimer
+        );
+
+}
+
+
+/* =========================================================
+   KELİME GİRİŞİ
+========================================================= */
+
+input.addEventListener(
+    "input",
+    function() {
+
+        if (!gameRunning)
+            return;
+
+
+        const typed =
+            input.value.toLowerCase();
+
+
+        const target =
+            currentWord.toLowerCase();
+
+
+        if (typed === target) {
+
+            score += 10;
+
+            wordCount++;
+
+
+            /*
+               Her 10 kelimede hızlan.
+            */
+
+            const difficultyLevel =
+                Math.floor(
+                    wordCount / 10
+                );
+
+
+            timeLimit =
+                Math.max(
+                    1200,
+                    5000 -
+                    difficultyLevel * 200
+                );
+
+
+            nextWord();
+
+
+            updateStats();
+
+
+            cancelAnimationFrame(
+                animationFrame
+            );
+
+
+            animationFrame =
+                requestAnimationFrame(
+                    updateTimer
+                );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   OYUN BAŞLAT
+========================================================= */
+
+function startGame() {
+
+    playerName =
+        nameInput.value.trim();
+
+
+    if (playerName === "") {
+
+        errorMessage.textContent =
+            "Lütfen ismini yaz.";
+
+        nameInput.focus();
+
+        return;
+
+    }
+
+
+    errorMessage.textContent = "";
+
+
+    score = 0;
+
+    wordCount = 0;
+
+    timeLimit = 5000;
+
+
+    queue =
+        shuffle(
+            getWordsForLevel()
+        );
+
+
+    gameRunning = true;
+
+
+    menu.style.display =
+        "none";
+
+    leaderboard.style.display =
+        "none";
+
+    gameOver.style.display =
+        "none";
+
+    playing.style.display =
+        "block";
+
+
+    playerNameElement.textContent =
+        playerName;
+
+
+    updateStats();
+
+
+    nextWord();
+
+
+    input.focus();
+
+
+    cancelAnimationFrame(
+        animationFrame
+    );
+
+
+    animationFrame =
+        requestAnimationFrame(
+            updateTimer
+        );
+
+}
+
+
+/* =========================================================
+   OYUN BİTİR
+========================================================= */
+
+async function endGame() {
+
+    gameRunning = false;
+
+
+    cancelAnimationFrame(
+        animationFrame
+    );
+
+
+    playing.style.display =
+        "none";
+
+
+    gameOver.style.display =
+        "block";
+
+
+    finalScore.textContent =
+        `${playerName} — ${score} puan | ${wordCount} kelime | Bölüm ${selectedLevel}`;
+
+
+    saveStatus.textContent =
+        "Skor gönderiliyor...";
+
+
+    await saveScore();
+
+}
+
+
+/* =========================================================
+   SUPABASE'E SKOR GÖNDER
+========================================================= */
+
+async function saveScore() {
+
+    try {
+
+        const response =
+            await fetch(
+                SCORES_URL,
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "apikey":
+                            SUPABASE_KEY,
+
+                        "Authorization":
+                            `Bearer ${SUPABASE_KEY}`,
+
+                        "Content-Type":
+                            "application/json",
+
+                        "Prefer":
+                            "return=minimal"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            name:
+                                playerName,
+
+                            level:
+                                selectedLevel,
+
+                            score:
+                                score,
+
+                            words:
+                                wordCount
+
+                        })
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            const errorText =
+                await response.text();
+
+            console.error(
+                "Supabase error:",
+                errorText
+            );
+
+            throw new Error(
+                "Skor kaydedilemedi."
+            );
+
+        }
+
+
+        saveStatus.textContent =
+            "✓ Skor leaderboard'a kaydedildi!";
+
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+
+        saveStatus.textContent =
+            "⚠ Skor kaydedilemedi.";
+
+    }
+
+}
+
+
+/* =========================================================
+   LEADERBOARD'I AÇ
+========================================================= */
+
+function showLeaderboard() {
+
+    gameRunning = false;
+
+
+    cancelAnimationFrame(
+        animationFrame
+    );
+
+
+    menu.style.display =
+        "none";
+
+    playing.style.display =
+        "none";
+
+    gameOver.style.display =
+        "none";
+
+    leaderboard.style.display =
+        "block";
+
+
+    loadLeaderboard("ALL");
+
+}
+
+
+/* =========================================================
+   LEADERBOARD YÜKLE
+========================================================= */
+
+async function loadLeaderboard(filter) {
+
+
+    /*
+       Buton görünümü
+    */
+
+    document
+        .querySelectorAll(".filterButton")
+        .forEach(button => {
+
+            button.classList.remove(
+                "selected"
+            );
+
+        });
+
+
+    const selectedButton =
+        document.querySelector(
+            `.filterButton[data-filter="${filter}"]`
+        );
+
+
+    if (selectedButton) {
+
+        selectedButton.classList.add(
+            "selected"
+        );
+
+    }
+
+
+    leaderboardLoading.style.display =
+        "block";
+
+
+    leaderboardError.textContent = "";
+
+
+    leaderboardBody.innerHTML = "";
+
+
+    try {
+
+
+        let url =
+            SCORES_URL +
+            "?select=*&order=score.desc&limit=10";
+
+
+        /*
+           A / B / C filtresi
+        */
+
+        if (filter !== "ALL") {
+
+            url +=
+                `&level=eq.${filter}`;
+
+        }
+
+
+        const response =
+            await fetch(
+                url,
+                {
+
+                    method: "GET",
+
+                    headers: {
+
+                        "apikey":
+                            SUPABASE_KEY,
+
+                        "Authorization":
+                            `Bearer ${SUPABASE_KEY}`
+
+                    }
+
+                }
+            );
+
+
+        if (!response.ok) {
+
+            const errorText =
+                await response.text();
+
+            console.error(
+                "Leaderboard error:",
+                errorText
+            );
+
+            throw new Error(
+                "Leaderboard yüklenemedi."
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        leaderboardLoading.style.display =
+            "none";
+
+
+        /*
+           Hiç skor yoksa
+        */
+
+        if (data.length === 0) {
+
+            leaderboardBody.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        Henüz skor yok.
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+
+        /*
+           Satırları oluştur
+        */
+
+        data.forEach(
+            (entry, index) => {
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>${index + 1}</td>
+
+                    <td>${escapeHTML(entry.name)}</td>
+
+                    <td>${escapeHTML(entry.level)}</td>
+
+                    <td><b>${entry.score}</b></td>
+
+                    <td>${entry.words}</td>
+
+                `;
+
+
+                leaderboardBody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+    }
+    catch (error) {
+
+        console.error(error);
+
+
+        leaderboardLoading.style.display =
+            "none";
+
+
+        leaderboardError.textContent =
+            "Leaderboard yüklenirken hata oluştu.";
+
+    }
+
+}
+
+
+/* =========================================================
+   HTML GÜVENLİĞİ
+========================================================= */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+
+/* =========================================================
+   ANA MENÜ
+========================================================= */
+
+function backToMenu() {
+
+    gameRunning = false;
+
+
+    cancelAnimationFrame(
+        animationFrame
+    );
+
+
+    leaderboard.style.display =
+        "none";
+
+    gameOver.style.display =
+        "none";
+
+    playing.style.display =
+        "none";
+
+    menu.style.display =
+        "block";
+
+
+    nameInput.focus();
+
+}
+
+
+/* =========================================================
+   ENTER = OYNA
+========================================================= */
+
+nameInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            startGame();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   BAŞLANGIÇ
+========================================================= */
+
+nameInput.focus();
+
+</script>
+
+</body>
+
+</html>
